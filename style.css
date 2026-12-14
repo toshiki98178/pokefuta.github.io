@@ -399,3 +399,146 @@ input[type="file"] {
   object-fit: contain;
   border-radius: 8px;
 }
+
+/* iPhone-inspired responsive interface */
+:root {
+  color-scheme: light;
+  --ios-blue: #087df1;
+  --ios-green: #34c759;
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-label: #1c1c1e;
+  --ios-secondary: #6c6c70;
+  --ios-separator: #e5e5ea;
+  --ios-radius: 18px;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+body {
+  min-height: 100vh;
+  background: var(--ios-bg);
+  color: var(--ios-label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button {
+  min-height: 44px;
+  border-radius: 13px;
+  padding: 10px 16px;
+  font-weight: 600;
+  transition: transform .12s ease, opacity .12s ease, background-color .12s ease;
+}
+button:active { transform: scale(.97); opacity: .82; }
+button:focus-visible, input:focus-visible { outline: 3px solid rgba(8,125,241,.25); outline-offset: 2px; }
+
+header {
+  position: relative;
+  padding: calc(18px + env(safe-area-inset-top)) 18px 18px;
+  background: rgba(255,255,255,.94);
+  color: var(--ios-label);
+  border-bottom: 1px solid rgba(60,60,67,.12);
+  text-align: left;
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+}
+header h1 {
+  margin: 0 0 12px;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+.header-actions { justify-content: flex-start; gap: 8px; margin: 0 0 10px; }
+.export-btn, .import-btn {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid rgba(8,125,241,.16);
+  border-radius: 12px;
+  background: #edf6ff;
+  color: var(--ios-blue);
+  font-size: .88rem;
+}
+.progress { color: var(--ios-secondary); font-size: .84rem; opacity: 1; }
+.container { width: min(100% - 32px, 680px); padding: 18px 0 calc(28px + env(safe-area-inset-bottom)); }
+.summary { margin: 0 4px 12px; color: var(--ios-secondary); font-size: .9rem; font-weight: 600; }
+.toolbar { gap: 8px; margin: 0 0 14px; }
+.toolbar button { width: auto; }
+#backBtn, .view-mode-btn { background: #e5f1ff; color: var(--ios-blue); }
+#addBtn, button.primary { background: var(--ios-blue); color: #fff; box-shadow: 0 3px 8px rgba(8,125,241,.18); }
+button.secondary { background: #eef0f4; color: #34343a; }
+.list { display: grid; gap: 10px; }
+.list-item, .futa-item, .empty-state {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid rgba(60,60,67,.07);
+  border-radius: var(--ios-radius);
+  background: var(--ios-card);
+  box-shadow: 0 2px 8px rgba(20,30,50,.045);
+}
+.list-item { position: relative; padding-right: 42px; cursor: pointer; }
+.list-item::after { content: "›"; position: absolute; right: 17px; top: 50%; transform: translateY(-54%); color: #b5b5bb; font-size: 1.7rem; font-weight: 300; }
+.item-title, .gallery-title { margin-bottom: 3px; color: var(--ios-label); font-weight: 650; }
+.item-detail, .item-status, .gallery-status { color: var(--ios-secondary); font-size: .88rem; }
+.futa-item { gap: 12px; align-items: center; }
+.item-image { width: 68px; height: 68px; border-radius: 14px; }
+.no-image { border: 0; background: #f2f2f7; color: #8e8e93; }
+.futa-item .item-actions { flex-direction: row; gap: 6px; }
+.futa-item .action-button, .gallery-actions .action-button { width: auto; min-height: 36px; padding: 7px 11px; border-radius: 10px; font-size: .82rem; background: #eaf3ff; color: var(--ios-blue); }
+.futa-item .action-button.secondary, .gallery-actions .action-button.secondary { background: #f1f1f4; color: #54545a; }
+.gallery-grid { gap: 12px; }
+.gallery-item { border: 1px solid rgba(60,60,67,.07); border-radius: var(--ios-radius); box-shadow: 0 2px 8px rgba(20,30,50,.045); }
+.gallery-info { padding: 12px 14px 4px; }
+.gallery-actions { padding: 8px 12px 12px; }
+.gallery-thumb { background: #e9e9ee; }
+.empty-state { color: var(--ios-secondary); line-height: 1.55; }
+
+.modal-overlay { padding: 16px; background: rgba(0,0,0,.38); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.modal-content {
+  max-width: 520px;
+  padding: 22px;
+  border-radius: 24px;
+  box-shadow: 0 16px 50px rgba(0,0,0,.2);
+}
+.modal-content h2 { margin-bottom: 18px; font-size: 1.25rem; letter-spacing: -.02em; }
+label { gap: 7px; margin-bottom: 16px; color: var(--ios-secondary); font-size: .88rem; font-weight: 600; }
+label span { color: var(--ios-label); }
+input[type="text"], input[type="date"], input[type="file"] {
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #d8d8de;
+  border-radius: 13px;
+  background: #fafafd;
+  color: var(--ios-label);
+  font-size: 16px;
+}
+input[type="file"] { padding: 9px; }
+.form-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 20px; }
+.form-buttons button { width: 100%; }
+.image-preview img { border-radius: 16px; }
+.crop-modal-content { max-width: 560px; }
+#cropCanvas { border: 0; border-radius: 14px; }
+.crop-buttons button { width: auto; }
+
+@media (max-width: 520px) {
+  header { padding-right: 16px; padding-left: 16px; }
+  header h1 { font-size: 1.7rem; }
+  .container { width: calc(100% - 28px); padding-top: 15px; }
+  .toolbar { flex-direction: row; }
+  .toolbar button { flex: 1 1 auto; width: auto; padding: 9px 10px; font-size: .88rem; }
+  .futa-item { align-items: flex-start; flex-wrap: wrap; }
+  .futa-item .item-content { align-self: center; }
+  .futa-item .item-actions { width: 100%; margin: 2px 0 0 80px; }
+  .futa-item .action-button { flex: 1; }
+  .action-button, button { width: auto; }
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal-content {
+    width: 100%; max-width: none; max-height: min(88vh, 760px);
+    margin: 0; padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+  }
+  .crop-modal-content { max-height: 88vh; }
+  .form-buttons { position: sticky; bottom: -20px; padding: 12px 0 calc(4px + env(safe-area-inset-bottom)); background: #fff; }
+}

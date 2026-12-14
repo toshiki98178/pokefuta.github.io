@@ -16,7 +16,11 @@ const state = {
   viewMode: 'list'
 };
 
+const CLOUDINARY_CLOUD_NAME = 't9mlftwy';
+const CLOUDINARY_UPLOAD_PRESET = 'pokefuta_unsigned';
+
 let pendingPhotoData = '';
+let isSaving = false;
 
 const listEl = document.getElementById('list');
 const backBtn = document.getElementById('backBtn');
@@ -576,31 +580,68 @@ function render() {
   }
 }
 
-function saveForm() {
+async function uploadPhotoToCloudinary(dataUrl) {
+  const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+  const formData = new FormData();
+  formData.append('file', dataUrl);
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+  const response = await fetch(endpoint, { method: 'POST', body: formData });
+  const result = await response.json();
+  if (!response.ok || !result.secure_url) {
+    throw new Error(result.error?.message || 'Cloudinaryへのアップロードに失敗しました。');
+  }
+  return result.secure_url;
+}
+
+async function saveForm() {
+  if (isSaving) return;
+
   const name = nameInput.value.trim();
   const date = dateInput.value;
   const city = cityInput.value.trim();
-  const photo = pendingPhotoData;
 
   if (!name) {
     alert('名前を入力してください。');
     return;
   }
 
-  const data = getData();
-  const items = data[state.prefecture] || [];
-  const record = { name, date, city, photo };
+  isSaving = true;
+  const saveButton = futaForm.querySelector('button[type="submit"]');
+  const cancelButton = document.getElementById('cancelBtn');
+  saveButton.disabled = true;
+  saveButton.textContent = pendingPhotoData.startsWith('data:') ? '写真をアップロード中…' : '保存中…';
+  cancelButton.disabled = true;
 
-  if (state.formMode === 'edit' && state.editIndex !== null) {
-    items[state.editIndex] = record;
-  } else {
-    items.push(record);
+  try {
+    let photo = pendingPhotoData;
+    if (photo.startsWith('data:')) {
+      photo = await uploadPhotoToCloudinary(photo);
+      pendingPhotoData = photo;
+    }
+
+    const data = getData();
+    const items = data[state.prefecture] || [];
+    const record = { name, date, city, photo };
+
+    if (state.formMode === 'edit' && state.editIndex !== null) {
+      items[state.editIndex] = record;
+    } else {
+      items.push(record);
+    }
+
+    data[state.prefecture] = items;
+    saveData(data);
+    closeForm();
+    render();
+  } catch (error) {
+    alert(`保存できませんでした。\n${error.message}`);
+  } finally {
+    isSaving = false;
+    saveButton.disabled = false;
+    saveButton.textContent = '保存';
+    cancelButton.disabled = false;
   }
-
-  data[state.prefecture] = items;
-  saveData(data);
-  closeForm();
-  render();
 }
 
 photoInput.addEventListener('change', () => {
